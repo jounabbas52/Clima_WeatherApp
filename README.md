@@ -40,3 +40,22 @@ PBKDF2 password verifiers, city lists and units locally. Email is a local
 identifier. There is no email verification, password recovery or cloud sync.
 Uninstalling or clearing data removes accounts. The native channel requires a
 separate implementation for iOS.
+
+## Android releases
+
+For direct installation, download the APK from
+[GitHub Releases](https://github.com/jounabbas52/Clima_WeatherApp/releases).
+The AAB is for distribution through a store. Android cannot update a debug
+installation using a release signed with a different key. Uninstalling the
+debug app deletes local accounts and saved cities.
+
+Release builds read the PKCS12 keystore from
+`~/.android/clima-release/clima.p12` with alias `clima`. In the same private
+directory, `key.properties` supplies `storePassword` for both the store
+and key. Keep both files outside Git and back them up securely. Updates
+require the original signing key. Debug builds do not require these files.
+
+```sh
+flutter build apk --release
+flutter build appbundle --release
+```
